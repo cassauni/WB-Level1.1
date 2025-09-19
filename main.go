@@ -8,15 +8,23 @@ type Human struct {
 	Gender string
 }
 
+func (h *Human) Speak() string {
+	return "Привет, меня зовут " + h.Name
+}
+
+func (h *Human) GetAge() int {
+	return h.Age
+}
+
 type Action struct {
-	human Human
-	Run   bool
-	Walk  bool
+	Human
+	Run  bool
+	Walk bool
 }
 
 func main() {
 	action := Action{
-		human: Human{
+		Human: Human{
 			Name:   "Georgiy",
 			Age:    18,
 			Gender: "М",
@@ -24,10 +32,14 @@ func main() {
 		Run:  true,
 		Walk: false,
 	}
+
 	fmt.Println("=== Все параметры ===")
-	fmt.Printf("Имя: %s\n", action.human.Name)
-	fmt.Printf("Возраст: %d\n", action.human.Age)
-	fmt.Printf("Пол: %s\n", action.human.Gender)
+	fmt.Printf("Имя: %s\n", action.Name)
+	fmt.Printf("Возраст: %d\n", action.Age)
+	fmt.Printf("Пол: %s\n", action.Gender)
 	fmt.Printf("Бег: %v\n", action.Run)
 	fmt.Printf("Ходьба: %v\n", action.Walk)
+
+	fmt.Println(action.Speak())
+	fmt.Printf("Лет: %d\n", action.GetAge())
 }
